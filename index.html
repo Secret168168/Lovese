@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sora & Exsos | Eternal Love ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff8fa3;
+            --soft-glow: rgba(255, 143, 163, 0.6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Mali', cursive; }
+
+        body {
+            background: #0a0a0a;
+            background-image: 
+                radial-gradient(circle at 20% 30%, #ffafbd 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, #ffc3a0 0%, transparent 40%),
+                linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- Romantic Snow --- */
+        .snow {
+            position: absolute;
+            top: -10px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            filter: blur(1px);
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+        @keyframes fall { to { transform: translateY(110vh) translateX(20px); } }
+
+        /* --- Main Card --- */
+        .main-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            width: 95%;
+            max-width: 450px;
+            height: 88vh;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 10px;
+            z-index: 10;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+            animation: zoomIn 1.2s ease-out;
+        }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        /* --- Header Section --- */
+        .couple-header { text-align: center; margin-bottom: 15px; flex-shrink: 0; }
+        .profile-wrapper { display: flex; align-items: center; justify-content: center; gap: 15px; position: relative; }
+        
+        .avatar {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            object-fit: cover;
+            box-shadow: 0 0 20px var(--soft-glow);
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        .avatar:hover { transform: scale(1.15) rotate(5deg); z-index: 5; }
+        
+        .main-heart {
+            font-size: 2.2rem;
+            animation: beat 0.8s infinite alternate;
+            filter: drop-shadow(0 0 10px var(--primary-pink));
+        }
+        @keyframes beat { to { transform: scale(1.3); } }
+
+        .names { color: white; font-size: 1.5rem; font-weight: 700; margin-top: 12px; text-shadow: 0 0 10px var(--soft-glow); }
+        .status-tag { color: #ff8fa3; font-size: 0.85rem; margin-top: 4px; font-weight: 600; letter-spacing: 1.5px; opacity: 0.9; }
+
+        /* --- Timer --- */
+        .timer { display: flex; justify-content: center; gap: 8px; margin-top: 15px; }
+        .time-box {
+            background: rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 8px;
+            border-radius: 18px;
+            min-width: 70px;
+            transition: 0.3s;
+        }
+        .time-box:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+        .num { display: block; color: #fff; font-size: 1.3rem; font-weight: bold; }
+        .unit { font-size: 0.65rem; color: rgba(255,255,255,0.5); text-transform: uppercase; }
+
+        /* --- Diary Section (Single Scroll) --- */
+        .diary-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px 10px;
+            scrollbar-width: none;
+            mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+        }
+        .diary-container::-webkit-scrollbar { display: none; }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            transition: 0.4s;
+            animation: slideUp 0.8s ease-out;
+        }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .memory-date {
+            background: var(--primary-pink);
+            color: white;
+            padding: 4px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .memory-img {
+            width: 100%;
+            height: 220px;
+            border-radius: 22px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            transition: 0.5s;
+        }
+        .memory-card:hover .memory-img { transform: scale(1.03); }
+        .memory-text { color: #333; font-size: 0.95rem; line-height: 1.6; }
+        .memory-text b { color: var(--primary-pink); }
+
+        hr { border: 0; border-top: 1px solid rgba(255,255,255,0.15); margin: 10px 40px; }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <div class="couple-header">
+            <div class="profile-wrapper">
+                <img src="sora.jpg" class="avatar" alt="Sora" onerror="this.src='https://cdn.discordapp.com/attachments/1256001082660753448/1458134909674586112/611600895_122278190708074057_3825233092725692402_n.png?ex=695e8975&is=695d37f5&hm=b53516d9c551677df2040f4ef4125a5d1bd97220d6e3b3363c15a5eb2a9705ff&'">
+                <div class="main-heart">❤️</div>
+                <img src="exsos.jpg" class="avatar" alt="Exsos" onerror="this.src='https://cdn.discordapp.com/attachments/1256001082660753448/1458134944013615174/274710779_263347295964286_5460727170822226870_n.png?ex=695e897d&is=695d37fd&hm=ca5c8863126b50d325c2d7c09b96ae4c8797ecb71115e4a4a166ef53c85ef025&'">
+            </div>
+            <div class="names">Sora & Exsos</div>
+            <div class="status-tag" id="status-text">LOVE IN PROGRESS</div>
+            
+            <div class="timer">
+                <div class="time-box"><span id="days" class="num">0</span><span class="unit">Days</span></div>
+                <div class="time-box"><span id="hours" class="num">0</span><span class="unit">Hrs</span></div>
+                <div class="time-box"><span id="mins" class="num">0</span><span class="unit">Mins</span></div>
+                <div class="time-box"><span id="secs" class="num">0</span><span class="unit">Secs</span></div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="diary-container">
+
+            <div class="memory-card">
+                <div class="memory-date">📅 14 ธันวาคม 2568</div>
+                <img src="story2.jpg" class="memory-img" alt="Future" onerror="this.src='https://cdn.discordapp.com/attachments/1256001082660753448/1458136043495882774/image.png?ex=695e8a83&is=695d3903&hm=5a1a924457d170d6d112b80a45275b6345ff8f16308a5119a6cf3b48bf8a8c09&'">
+                <p class="memory-text"><b>🎄 วันแรกที่เราได้รู้จักกัน:</b> วันที่เราหาปุ่มโทรกันไม่เจอ 555 </p>
+            </div>
+
+
+            <div class="memory-card">
+                <div class="memory-date">📅 24 ธันวาคม 2568</div>
+                <img src="story1.jpg" class="memory-img" alt="First Day" onerror="this.src='https://cdn.discordapp.com/attachments/1256001082660753448/1458134760504168458/604461467_122276181464074057_5824198182115968721_n.png?ex=695e8951&is=695d37d1&hm=b7965d99685945d9cfc9f0420cc485fa70895374c32f64e06ad99a34dc4e3bca&'">
+                <p class="memory-text"><b>💗 Our First Day:</b> วันที่เราตกลงคบกันท่ามกลางบรรยากาศคริสต์มาส ขอบคุณนะคะที่เป็นของขวัญที่ดีที่สุดของกันและกัน</p>
+            </div>
+
+
+            <div class="memory-card">
+                <div class="memory-date">📅 1 มกราคม 2569</div>
+                <img src="story2.jpg" class="memory-img" alt="First Day" onerror="this.src='https://cdn.discordapp.com/attachments/1256001082660753448/1458137380543397980/image.png?ex=695e8bc2&is=695d3a42&hm=c143208675950cc7c48c0f4dea28492cbc46369d9140d7e6aaf05026924a7072&'">
+                <p class="memory-text"><b>🔪เป็นวันที่อ้วนให้ขอเค้าตีอาวุธ:</b> เป็นวันที่เธอน่ารักมากให้ขอเค้าตีอาวุธด้วย</p>
+            </div>
+
+            
+        </div>
+    </div>
+
+    <script>
+        // --- ⚙️ ตั้งค่าวันคบกัน: 24 ธันวาคม 2568 ---
+        const targetDate = new Date(2025, 11, 24, 0, 0, 0); 
+
+        function updateTimer() {
+            const now = new Date();
+            let diff = now - targetDate;
+            
+            if (diff < 0) {
+                document.getElementById("status-text").innerText = "COUNTING DOWN TO OUR DAY";
+                diff = Math.abs(diff);
+            } else {
+                document.getElementById("status-text").innerText = "BEING TOGETHER FOR";
+            }
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / 1000 / 60) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            document.getElementById("days").innerText = d;
+            document.getElementById("hours").innerText = h;
+            document.getElementById("mins").innerText = m;
+            document.getElementById("secs").innerText = s;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // --- ❄️ สร้างหิมะตก ---
+        function createSnow() {
+            const snow = document.createElement("div");
+            snow.className = "snow";
+            const size = Math.random() * 5 + 2 + "px";
+            snow.style.width = size;
+            snow.style.height = size;
+            snow.style.left = Math.random() * 100 + "vw";
+            snow.style.opacity = Math.random();
+            snow.style.background = Math.random() > 0.5 ? "white" : "#ffc0cb";
+            snow.style.animationDuration = Math.random() * 3 + 4 + "s";
+            document.body.appendChild(snow);
+            setTimeout(() => snow.remove(), 7000);
+        }
+        setInterval(createSnow, 150);
+    </script>
+</body>
+</html>
